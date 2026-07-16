@@ -7,8 +7,8 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/path/to/net-monitor/net-usage-log.sh</string>
-        <string>/path/to/net-monitor/net-usage.log</string>
+        <string>/path/to/net-monitor/collect.sh</string>
+        <string>/path/to/net-monitor/usage.tsv</string>
         <string>60</string>
     </array>
     <key>RunAtLoad</key>
