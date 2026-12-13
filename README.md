@@ -2,8 +2,7 @@
 
 **Find out exactly which apps are eating your data, per network, on macOS.**
 
-<!-- screenshot: make report output -->
-<!-- ![make report](docs/report.png) -->
+![make report output](docs/report.png)
 
 A local, per-process Wi-Fi usage tracker for macOS. It answers one question:
 **"what did I spend my data on, in the last X, on which network"**, with zero
