@@ -1,5 +1,10 @@
 # net-monitor
 
+**Find out exactly which apps are eating your data, per network, on macOS.**
+
+<!-- screenshot: make report output -->
+<!-- ![make report](docs/report.png) -->
+
 A local, per-process Wi-Fi usage tracker for macOS. It answers one question:
 **"what did I spend my data on, in the last X, on which network"**, with zero
 manual bookkeeping once it's running.
@@ -24,6 +29,8 @@ per network, without installing anything beyond what macOS ships with.
 ## Quick start
 
 ```sh
+git clone https://github.com/OmarCodes022/net-monitor.git
+cd net-monitor
 make up                    # install + start the background collector (once)
 make wifi                  # see what network you're on right now
 make label NAME="Home"     # (optional) give it a friendly name, once ever
@@ -113,10 +120,11 @@ label.sh  <-->  networks.tsv   (gateway IP -> friendly name, used by
 - **`label.sh`**: appends/updates a row in `networks.tsv` mapping a gateway IP
   to a name you choose. `report.sh` and `wifi.sh` both consult this file to
   display names instead of raw IPs, and to let you filter by name.
-- **`com.omar.netmonitor.plist`**: the `launchd` LaunchAgent definition.
-  `RunAtLoad` + `KeepAlive` means it starts at login and gets relaunched if it
-  ever dies. `make up`/`make down` install/remove it from
-  `~/Library/LaunchAgents/`.
+- **`netmonitor.plist.template`**: the `launchd` LaunchAgent definition.
+  `make up` fills in the folder you cloned into and installs it to
+  `~/Library/LaunchAgents/local.netmonitor.plist`, so it works from any
+  location. `RunAtLoad` + `KeepAlive` means it starts at login and gets
+  relaunched if it ever dies. `make down` removes it.
 
 ## How networks are identified
 
@@ -174,10 +182,10 @@ collect.sh                    background collector (runs via launchd)
 report.sh                     time/network-filtered usage report
 wifi.sh                       current network + all-time totals
 label.sh                      attach a friendly name to a gateway IP
-com.omar.netmonitor.plist     launchd LaunchAgent definition
+netmonitor.plist.template     launchd LaunchAgent template (filled in by make up)
 Makefile                      command surface (make up/down/report/...)
 usage.tsv                     raw collected data (gitignored)
-networks.tsv                  your gateway IP -> name labels (tracked)
+networks.tsv                  your gateway IP -> name labels (gitignored, created by make label)
 netmonitor.out / .err         collector stdout/stderr (gitignored)
 ```
 
