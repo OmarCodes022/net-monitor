@@ -3,12 +3,12 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.omar.netmonitor</string>
+    <string>__LABEL__</string>
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/path/to/net-monitor/collect.sh</string>
-        <string>/path/to/net-monitor/usage.tsv</string>
+        <string>__HERE__/collect.sh</string>
+        <string>__HERE__/usage.tsv</string>
         <string>60</string>
     </array>
     <key>RunAtLoad</key>
@@ -18,8 +18,8 @@
     <key>ProcessType</key>
     <string>Background</string>
     <key>StandardErrorPath</key>
-    <string>/path/to/net-monitor/netmonitor.err</string>
+    <string>__HERE__/netmonitor.err</string>
     <key>StandardOutPath</key>
-    <string>/path/to/net-monitor/netmonitor.out</string>
+    <string>__HERE__/netmonitor.out</string>
 </dict>
 </plist>

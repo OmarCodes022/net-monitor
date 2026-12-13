@@ -3,3 +3,4 @@ net-usage.log
 netmonitor.out
 netmonitor.err
 .DS_Store
+networks.tsv

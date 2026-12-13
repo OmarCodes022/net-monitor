@@ -1,10 +1,11 @@
 # net-monitor - local per-process wifi usage logger
 # Everything runs locally via nettop/route; no network data is consumed.
 # Networks are auto-detected by gateway IP (SSID reads are unreliable on this
-# Mac - see README). Attach a friendly name once with `make label`.
+# Mac, see README). Attach a friendly name once with `make label`.
 
-LABEL     := com.omar.netmonitor
+LABEL     := local.netmonitor
 PLIST     := $(LABEL).plist
+TEMPLATE  := netmonitor.plist.template
 HERE      := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 AGENT_DIR := $(HOME)/Library/LaunchAgents
 INSTALLED := $(AGENT_DIR)/$(PLIST)
@@ -24,7 +25,7 @@ help: ## show this help
 
 up: ## install the launch agent and start collecting (survives reboot)
 	@mkdir -p $(AGENT_DIR)
-	@cp $(HERE)/$(PLIST) $(INSTALLED)
+	@sed -e "s#__HERE__#$(HERE)#g" -e "s#__LABEL__#$(LABEL)#g" $(HERE)/$(TEMPLATE) > $(INSTALLED)
 	@launchctl bootout $(DOMAIN)/$(LABEL) 2>/dev/null || true
 	@launchctl bootstrap $(DOMAIN) $(INSTALLED)
 	@echo "up: $(LABEL) loaded, collecting to $(DATA)"
